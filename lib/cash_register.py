@@ -20,13 +20,11 @@ class CashRegister:
         for _ in range(quantity):
             self.items.append(item)
 
-        transaction = {
+        self.previous_transactions.append({
             "item": item,
             "price": price,
             "quantity": quantity
-        }
-
-        self.previous_transactions.append(transaction)
+        })
 
     def apply_discount(self):
         if self.discount == 0:
@@ -42,14 +40,10 @@ class CashRegister:
 
         last_transaction = self.previous_transactions.pop()
 
-        item = last_transaction["item"]
-        price = last_transaction["price"]
-        quantity = last_transaction["quantity"]
+        self.total -= last_transaction["price"] * last_transaction["quantity"]
 
-        self.total -= price * quantity
-
-        for _ in range(quantity):
-            self.items.remove(item)
+        for _ in range(last_transaction["quantity"]):
+            self.items.remove(last_transaction["item"])
 
         if not self.items:
             self.total = 0.0
