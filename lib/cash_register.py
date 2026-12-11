@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 
 class CashRegister:
@@ -8,7 +9,6 @@ class CashRegister:
         self.items = []
         self.previous_transactions = []
 
-    # Validate the discount percentage.
     @property
     def discount(self):
         return self._discount
@@ -20,7 +20,6 @@ class CashRegister:
         else:
             print("Not valid discount")
 
-    # Add items and record each transaction.
     def add_item(self, item, price, quantity=1):
         self.total += price * quantity
 
@@ -33,9 +32,8 @@ class CashRegister:
             "quantity": quantity
         })
 
-    # Apply the discount to the total.
     def apply_discount(self):
-        if self.discount == 0:
+        if self.discount == 0 or not self.previous_transactions:
             print("There is no discount to apply.")
             return
 
@@ -45,7 +43,6 @@ class CashRegister:
             f"After the discount, the total comes to ${self.total:g}."
         )
 
-    # Remove the most recent transaction.
     def void_last_transaction(self):
         if not self.previous_transactions:
             return
