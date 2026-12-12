@@ -1,5 +1,3 @@
-
-
 #!/usr/bin/env python3
 
 class CashRegister:
@@ -10,7 +8,6 @@ class CashRegister:
         self.items = []
         self.previous_transactions = []
 
-  
     @property
     def discount(self):
         return self._discount
@@ -22,7 +19,6 @@ class CashRegister:
         else:
             print("Not valid discount")
 
-  
     def add_item(self, item, price, quantity=1):
         self.total += price * quantity
 
@@ -37,22 +33,20 @@ class CashRegister:
 
         self.previous_transactions.append(transaction)
 
-
     def apply_discount(self):
         if self.discount == 0 or len(self.previous_transactions) == 0:
             print("There is no discount to apply.")
         else:
             self.total = self.total - (self.total * self.discount / 100)
+            self.previous_transactions.pop()
             print(f"After the discount, the total comes to ${self.total:g}.")
 
-   
     def void_last_transaction(self):
         if len(self.previous_transactions) == 0:
             print("There is no transaction to void.")
             return
 
         transaction = self.previous_transactions.pop()
-
         self.total -= transaction["price"] * transaction["quantity"]
 
         for i in range(transaction["quantity"]):
