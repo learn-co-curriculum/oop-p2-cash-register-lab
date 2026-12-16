@@ -1,123 +1,120 @@
-# Object Oriented Programming (OOP) Part 2 - Cash Register Lab
+# Cash Register Application
 
-Now that we’ve discussed more about object oriented design philosophies and techniques like decorators we will be looking at building more complex objects. In this case we will be building a cash register object to simulate different functions of a cash register for an e-commerce site. 
+## Overview
 
-## Tools & Resources
-* [GitHub Repo](https://github.com/learn-co-curriculum/oop-p2-cash-register-lab)
-* [Python Classes](https://docs.python.org/3/tutorial/classes.html)
+The Cash Register Application is a Python Object-Oriented Programming (OOP) project that simulates basic cash register operations.
 
-## Instructions
+It allows a cashier to add items to a transaction, calculate the total cost, apply percentage discounts, and reverse the most recent transaction.
 
-### Set Up
+The project demonstrates the use of Python classes, objects, instance attributes, methods, properties, lists, and dictionaries.
 
-Before we begin coding, let's complete the initial setup for this lesson: 
-* Fork and Clone: For this lesson, you will need the following GitHub Repo:
-  * Go to the provided GitHub repository link.
-  * Fork the repository to your GitHub account.
-  * Clone the forked repository to your local machine.
-* Open and Run File
-  * Open the project in VSCode.
-  * Run npm install to install all necessary dependencies.
+## Features
 
-### Task 1: Define the Problem
+The `CashRegister` class provides the following functionality:
 
-Build a model for a cash register
-* Build a cash register object
-* Add items
-* Apply discounts
-* Void previous transactions
+- **Initialize a cash register:** Creates a register with a default discount of 0%, a total of zero, and empty item and transaction lists.
+- **Discount validation:** Accepts discount values from 0 to 100. Invalid values display an error message.
+- **Add items:** Adds products and their prices to the register.
+- **Quantity support:** Allows multiple quantities of the same item to be added in one operation.
+- **Calculate running total:** Automatically updates the total whenever new items are added.
+- **Apply discounts:** Calculates and deducts the specified percentage discount from the total.
+- **Track items:** Maintains a list of all items added, including repeated items.
+- **Record transactions:** Stores transaction details, including the item name, price, and quantity.
+- **Void transactions:** Removes the most recently recorded transaction and reverses its cost.
 
-### Task 2: Determine the Design
+## Project Structure
 
-Cash Register
-* Attributes
-  * discount
-  * total
-  * items
-  * previous_transactions
-* Methods
-  * add_item(item, price, quantity)
-  * apply_discount()
-  * void_last_transaction()
+```text
+oop-p2-cash-register-lab/
+│
+├── lib/
+│   ├── cash_register.py
+│   └── testing/
+│       ├── cash_register_test.py
+│       └── conftest.py
+│
+├── .python-version
+├── Pipfile
+├── Pipfile.lock
+├── pytest.ini
+├── README.md
+└── LICENSE.md
+```
 
-### Task 3: Develop, Test, and Refine the Code
+## Technologies Used
 
-#### Step 1: Git Feature Branch
+- Python 3.8.13
+- Object-Oriented Programming (OOP)
+- Pipenv for virtual environment and dependency management
+- Pytest for automated testing
+- Git and GitHub for version control
 
-* Create a feature branch for your work using git.
+## Getting Started
 
-#### Step 2: Create a CashRegister class
+### Prerequisites
 
-* ```__init__```:
-  * discount
-  * Allow for user to input
-  * If no input initialize as 0
-  * Note that discount is a percentage off of the total cash register price (e.g. a discount of 20 means the customer receives 20% off of their total price)
-* ```total```
-  * Initialize as 0
-* ```items```
-  * Initialize as empty array
-* ```previous_transactions```
-  * Initialize as empty array
+Make sure you have the following installed:
 
-#### Step 3: Properties
+- Python 3.8.13
+- Pipenv
+- Git
 
-* Discount:
-  * Ensure discount is an integer
-  * Ensure that discount is between 0-100 inclusive
-  * If not print “Not valid discount”
+### Installation
 
-#### Step 4: Methods
+1. Clone the repository:
 
-* add_item(item, price, quantity)
-  * Add price to total
-  * Add item to the items array
-  * Add an object to the previous transactions with the item, price and quantity.
-* apply_discount()
-  * Apply discount as percentage off from total
-  * Remove the last item of previous_transaction from array
-    * Ensure price reflects correctly
-    * Ensure items reflects correctly
-  * If no transactions in array print “There is no discount to apply.”
-* void_last_transaction()
-  * Remove the last item of previous_transaction from the array.
-    * Ensure the price reflects correctly.
-    * Ensure items reflect correctly.
-  * If no transactions are in the array, print “There is no transaction to void.”
+```bash
+git clone git@github.com:Honorine01/oop-p2-cash-register-lab.git
+```
 
-#### Step 5: Push feature branch and open a PR on GitHub
+2. Navigate into the project directory:
 
-* Save, commit, and push your code to GitHub.
-* Open a PR on the main branch of your own repo (be sure not to open a PR on the learn-co-curriculum repo).
+```bash
+cd oop-p2-cash-register-lab
+```
 
-#### Step 6: Merge to main
+3. Install the project dependencies:
 
-* Review the PR and merge your finished code into the main branch.
+```bash
+pipenv install
+```
 
-### Task 4: Document and Maintain
+4. Activate the virtual environment:
 
-Best Practice documentation steps:
+```bash
+pipenv shell
+```
 
-* Add comments to code to explain purpose and logic
-  * Clarify intent / functionality of code to other developers
-  * Add screenshot of completed work included in Markdown in README.
-  * Update README text to reflect the functionality of the application following https://makeareadme.com. 
-* Delete any stale branches on GitHub
-* Remove unnecessary/commented out code
-* If needed, update git ignore to remove sensitive data
+## Running the Tests
 
-## Save your work and push to GitHub
+The project uses Pytest to verify the functionality of the `CashRegister` class.
 
-Before you submit your solution, you need to save your progress with git.
-1. Add your changes to the staging area by executing git add .
-2. Create a commit by executing git commit -m "Your commit message"
-3. Push your commits to GitHub by executing git push origin main or git push origin master , depending on the name of your branch (use git branch to check on which branch you are).
+Run the complete test suite with:
 
-## Submission and Grading Criteria
+```bash
+pytest -v lib/testing/cash_register_test.py
+```
 
-1. Use the rubric in Canvas as a guide for how this lab is graded.
-2. Your submission will be automatically scored in CodeGrade, using the most recent commit. Remember to make sure you have pushed your commit to GitHub before submitting your assignment. 
-3. You can review your submission in CodeGrade and see your final score in your Canvas gradebook.
-4. When you are ready to submit, click the ***Load Lab: Object Oriented Programming (OOP)- Part 2- Cash Register*** button in Canvas to launch CodeGrade.
-  * Click on + Create Submission. Connect your repository for this lab.
-  * For additional information on submitting assignments in CodeGrade: [Getting Started in Canvas](https://help.codegrade.com/for-students/getting-started/getting-started-in-canvas).
+The implementation successfully passes all 14 tests.
+
+## Learning Objectives
+
+This project demonstrates practical application of:
+
+- Defining Python classes and creating objects.
+- Initializing objects using constructors (`__init__`).
+- Managing instance attributes.
+- Using properties and setters for data validation.
+- Creating and calling instance methods.
+- Working with lists and dictionaries.
+- Performing calculations and updating object state.
+- Managing transactions and reversing operations.
+- Writing and running automated tests.
+
+## Author
+
+Honorine Kosgei
+
+## License
+
+This project is licensed under the terms provided in the `LICENSE.md` file.
