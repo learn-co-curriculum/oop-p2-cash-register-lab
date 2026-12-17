@@ -1,4 +1,4 @@
-# Object Oriented Programming (OOP) Part 2 - Cash Register Lab
+pipenv installpipenv install# Object Oriented Programming (OOP) Part 2 - Cash Register Lab
 
 Now that we’ve discussed more about object oriented design philosophies and techniques like decorators we will be looking at building more complex objects. In this case we will be building a cash register object to simulate different functions of a cash register for an e-commerce site. 
 
@@ -69,21 +69,7 @@ Cash Register
 
 #### Step 4: Methods
 
-* add_item(item, price, quantity)
-  * Add price to total
-  * Add item to the items array
-  * Add an object to the previous transactions with the item, price and quantity.
-* apply_discount()
-  * Apply discount as percentage off from total
-  * Remove the last item of previous_transaction from array
-    * Ensure price reflects correctly
-    * Ensure items reflects correctly
-  * If no transactions in array print “There is no discount to apply.”
-* void_last_transaction()
-  * Remove the last item of previous_transaction from the array.
-    * Ensure the price reflects correctly.
-    * Ensure items reflect correctly.
-  * If no transactions are in the array, print “There is no transaction to void.”
+
 
 #### Step 5: Push feature branch and open a PR on GitHub
 
