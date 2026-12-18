@@ -49,3 +49,36 @@ class CashRegister:
         self.previous_transactions.append(
             {"item": item, "price": price, "quantity": quantity}
         )
+
+    def apply_discount(self):
+        # Nothing to do if the discount is 0 or nothing has been bought yet
+        if self.discount == 0 or len(self.previous_transactions) == 0:
+            print("There is no discount to apply.")
+            return
+
+        # A 20% discount means the customer pays 80% of the total
+        self.total = round(self.total * (100 - self.discount) / 100, 2)
+
+        # Show whole dollars without ".0" (800 instead of 800.0)
+        if self.total == int(self.total):
+            shown_total = int(self.total)
+        else:
+            shown_total = self.total
+        print(f"After the discount, the total comes to ${shown_total}.")
+
+    def void_last_transaction(self):
+        # Nothing to undo if no purchases have been made
+        if len(self.previous_transactions) == 0:
+            print("There is no transaction to void.")
+            return
+
+        # pop() removes the last transaction and gives it back to us
+        last_transaction = self.previous_transactions.pop()
+
+        # Take the cost of that purchase off the total
+        cost = last_transaction["price"] * last_transaction["quantity"]
+        self.total = round(self.total - cost, 2)
+
+        # Remove that purchase's item copies from the end of the items list
+        for _ in range(last_transaction["quantity"]):
+            self.items.pop()
